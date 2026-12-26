@@ -1890,6 +1890,13 @@ public final class MainActivity extends Activity {
         tab.setBackground(ripple(surface, 10));
         tab.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         tab.setElevation(dp(1));
+        // A sheet change rebuilds the strip. Reveal the selected tab after layout.
+        tab.post(() -> {
+          if (tab.isAttachedToWindow()) {
+            int left = Math.max(0, tab.getLeft() - (tabScroll.getWidth() - tab.getWidth()) / 2);
+            tabScroll.scrollTo(left, 0);
+          }
+        });
       } else {
         tab.setBackground(ripple(Color.TRANSPARENT, 10));
         tab.setTextColor(muted);
@@ -1999,7 +2006,9 @@ public final class MainActivity extends Activity {
         DocumentStyle style = styles.get(rowIndex)[colIndex];
         String shown = rows.get(rowIndex)[colIndex];
         TextView cell = label(shown, Math.max(12, Math.min(24, Math.round(style.size + 2))), ink);
-        if (shown.startsWith("#") && (shown.endsWith("!") || shown.endsWith("?") || shown.contains("(")))
+        if ("#N/A".equals(shown)
+            || (shown.startsWith("#")
+                && (shown.endsWith("!") || shown.endsWith("?") || shown.contains("("))))
           cell.setTextColor(errorColor);
         cell.setWidth(cellWidth);
         cell.setMinHeight(dp(48));

@@ -2,6 +2,10 @@
 
 # HWP Desk 안드로이드
 
+[![APK 다운로드](https://img.shields.io/badge/Android-APK_다운로드_(테스트용)-2563EB?style=for-the-badge&logo=android&logoColor=white)](https://github.com/homesweetlove/hwpapp/actions/runs/43785549392)
+
+> **v0.3.0 테스트 APK:** 버튼을 누른 뒤 성공한 실행의 **Artifacts → HWP-Desk-debug-apk**를 다운로드하고 압축을 해제해 `app-debug.apk`를 설치하세요. GitHub 로그인이 필요할 수 있습니다. 빌드 파일은 보관 기간이 지나면 만료되므로 [최신 Android APK 빌드](https://github.com/homesweetlove/hwpapp/actions/workflows/android.yml)를 이용하세요. 정식 서명 배포본은 아닙니다.
+
 **0.3.0** — HWP·HWPX·PDF·엑셀 파일을 휴대폰과 태블릿에서 열고 내용을 수정하는 앱입니다. Android 8.0 이상에서 동작하며 서버·로그인·API 키가 필요 없습니다. 인터넷 권한도 요청하지 않습니다.
 
 | 형식 | 확인·수정 기능 | 저장 |
@@ -37,7 +41,9 @@ Windows에서는 `gradlew.bat testDebugUnitTest lintDebug assembleDebug`를 실�
 
 APK 위치: `app/build/outputs/apk/debug/app-debug.apk`
 
-메인에 푸시하면 [GitHub Actions](../../actions)의 **Android APK**에서 자동 빌드합니다. 성공한 실행의 **HWP-Desk-debug-apk**를 다운로드하고 압축을 풀어 APK를 설치하세요. 개인 테스트용 디버그 서명이며 정식 배포에는 별도의 고정 서명 키가 필요합니다.
+메인에 푸시하면 [GitHub Actions](../../actions)의 **Android APK**에서 자동 빌드합니다. 성공한 실행의 **HWP-Desk-debug-apk**를 다운로드하고 압축을 풀어 APK를 설치하세요. 개인 테스트용 디버그 서명이며 정식 배포에는 별도의 고정 서명 키가 필요합니다. 현재 GitHub Releases에 정식 배포 APK는 없습니다. Actions 산출물은 테스트 용도로만 사용하세요.
+
+정식 공개 배포 전에는 API 26·30·35 기기 테스트 성공을 확인하고, 실제 기기에서 HWP/HWPX/PDF/XLS(X) 저장·재열기를 점검한 뒤, [서드파티 라이선스 조건](THIRD_PARTY.md)을 검토하세요. 서명 키와 비밀번호는 Git에 올리지 마세요.
 
 ## 실제 지원 범위
 

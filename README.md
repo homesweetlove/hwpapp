@@ -2,6 +2,10 @@
 
 # HWP Desk for Android
 
+[![Download test APK](https://img.shields.io/badge/Download-Android_APK_(debug)-2563EB?style=for-the-badge&logo=android&logoColor=white)](https://github.com/homesweetlove/hwpapp/actions/runs/43785549392)
+
+> **Test build (v0.3.0):** Open the linked successful workflow run, download **HWP-Desk-debug-apk** under Artifacts, unzip it, and install `app-debug.apk`. GitHub sign-in may be required. Artifacts expire; for newer builds use [Android APK workflow](https://github.com/homesweetlove/hwpapp/actions/workflows/android.yml). This is not a production-signed release.
+
 A local document viewer and content editor for HWP, HWPX, PDF and Excel. Android 8.0+; no server, account, API key or network permission.
 
 | Format | View and edit | Export |
@@ -24,7 +28,7 @@ Use Android Studio with JDK 17, Android SDK 35 and Gradle 8.9:
 
 Windows: `gradlew.bat testDebugUnitTest lintDebug assembleDebug`.
 
-The APK is `app/build/outputs/apk/debug/app-debug.apk`. Every main-branch push also builds it in [GitHub Actions](../../actions). Open the successful **Android APK** run and download **HWP-Desk-debug-apk**. This is a debug-signed APK for personal testing; enable installation from that download source. A production release requires your own stable signing key, which is never committed.
+The APK is `app/build/outputs/apk/debug/app-debug.apk`. Every main-branch push also builds it in [GitHub Actions](../../actions). Open the successful **Android APK** run and download **HWP-Desk-debug-apk**. This is a debug-signed APK for personal testing; enable installation from that download source. A production release requires your own stable signing key, which is never committed. There is currently no signed production APK in GitHub Releases; Actions artifacts are for testing only. Before a production release, confirm API 26/30/35 device tests and physical-device open/edit/save/reopen checks, and review [third-party redistribution obligations](THIRD_PARTY.md). Never commit signing keys or passwords.
 
 ## Supported scope
 

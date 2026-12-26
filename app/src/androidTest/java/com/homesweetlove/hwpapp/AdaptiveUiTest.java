@@ -205,6 +205,53 @@ public class AdaptiveUiTest {
     }
   }
 
+  private static View byDescription(MainActivity a, String description) {
+    java.util.ArrayList<View> matches = new java.util.ArrayList<>();
+    ((View) value(a, "content")).findViewsWithText(
+        matches, description, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+    for (View v : matches) {
+      if (description.contentEquals(v.getContentDescription())) return v;
+    }
+    throw new AssertionError("Missing view: " + description);
+  }
+
+  @Test
+  public void spreadsheetErrorsAndLastSelectedSheetAreVisible() throws Exception {
+    reset();
+    try (ActivityScenario<MainActivity> s = ActivityScenario.launch(MainActivity.class)) {
+      idle(s);
+      s.onActivity(a -> invoke(a, "createDocument", new Class<?>[] {int.class}, 2));
+      idle(s);
+      s.onActivity(a -> editCell(a, "C2", "#N/A"));
+      idle(s);
+      s.onActivity(a -> {
+        TextView cell = (TextView) byDescription(a, "C2 #N/A");
+        int error = Color.parseColor((Boolean) value(a, "dark") ? "#FF6961" : "#D70015");
+        assertEquals(error, cell.getCurrentTextColor());
+        com.homesweetlove.hwpapp.core.Spreadsheet book =
+            (com.homesweetlove.hwpapp.core.Spreadsheet) value(a, "excel");
+        try {
+          for (int i = 1; i <= 10; i++) book.addSheet("Budget summary " + i);
+        } catch (Exception e) {
+          throw new AssertionError(e);
+        }
+        invoke(a, "showExcel", new Class<?>[] {});
+      });
+      idle(s);
+      s.onActivity(a -> byDescription(a, "Budget summary 10").performClick());
+      idle(s);
+      I.waitForIdleSync();
+      s.onActivity(a -> {
+        View tab = byDescription(a, "Budget summary 10, 선택됨");
+        Rect visible = new Rect();
+        assertTrue(tab.getLocalVisibleRect(visible));
+        assertEquals(tab.getWidth(), visible.width());
+      });
+    } finally {
+      reset();
+    }
+  }
+
   @Test
   public void createEditUndoRedoRecoverAndRotateWorkbook() throws Exception {
     reset();

@@ -1,4 +1,12 @@
-[English](README.md) | [한국어](README.ko.md)
+<p align="center">
+  <strong>English</strong> |
+  <a href="./README.ko.md">한국어</a> |
+  <a href="./README.ja.md">日本語</a> |
+  <a href="./README.zh-CN.md">简体中文</a> |
+  <a href="./README.es.md">Español</a> |
+  <a href="./README.de.md">Deutsch</a> |
+  <a href="./README.fr.md">Français</a>
+</p>
 
 # HWP Desk — Offline Android HWP/HWPX Viewer & Editor (한글·PDF·엑셀 뷰어)
 
